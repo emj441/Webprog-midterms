@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fff4dc;
+  --card: rgba(255, 250, 238, 0.88);
+  --ink: #2b1708;
+  --soft: #573820;
+  --accent: #854000;
+  --on-accent: #ffffff;
+}
+.dark {
+  --bg: #1a0f0b;
+  --card: rgba(40, 23, 14, 0.84);
+  --ink: #fff3dc;
+  --soft: #edd6b0;
+  --accent: #ffc233;
+  --on-accent: #2b1708;
+  color-scheme: dark;
+}
+
+/* moving background */
+.bg-photo { animation: zoom 20s ease-in-out infinite alternate; }
+@keyframes zoom { to { transform: scale(1.12); } }
+.bg-shade { opacity: 0.7; }
+.dark .bg-shade { opacity: 0.45; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-photo { animation: none; }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Nunito Sans", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
+h1, h2, h3 { font-family: var(--font-display); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* moving background */
+.blob {
+  position: absolute;
+  width: 55vmax;
+  height: 55vmax;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.7;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(18vw, 14vh) scale(1.25); }
+}
+.wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 14vh;
+  animation: slide 20s linear infinite;
+}
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* transitions */
+.page { animation: enter 0.6s ease backwards; }
+@keyframes enter {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+.pop { animation: pop 0.25s ease backwards; }
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .blob, .wave, .page, .pop { animation: none; }
+}
