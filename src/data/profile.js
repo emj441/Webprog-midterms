@@ -23,7 +23,7 @@ export const projects = [
   { id: 1, title: 'MobProg Midterms', category: 'Web', image: img('project1.png'), tags: ['React'],
     summary: 'My Midterms project. Is designed to be a simple web app that displays my profile and projects.',
     details: 'i M', link: 'https://mobprog-midterms-pdiv.vercel.app/#/home' },
-  { id: 3, title: 'Green Cart', category: 'Java', image: img('project3.png'), tags: ['Java', 'SDG 12'],
+  { id: 3, title: 'Green Cart', category: 'Java', image: img('project2.png'), tags: ['Java', 'SDG 12'],
     summary: 'A console shopping app themed around responsible consumption.',
     details: 'A Java console application built around Sustainable Development Goal 12, presented in class with a live demo.', link: 'file:///C:/Users/stevan/Documents/FOLDER%20NI%20EMJAY/green_cart.html' },
   ]
